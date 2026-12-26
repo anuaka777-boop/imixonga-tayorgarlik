@@ -3,229 +3,111 @@ import React, { useState } from 'react'
 
 function App() {
 
-  let [date, setData] = useState([
+  let [data, setData] = useState([
     {done: false , id: 1 , name: "ali"}
   ])
+let [input, setInput] = useState("")
+let [modal,setModal] = useState(false)
+let [ozgartrish, setOzgarteish] = useState(null)
+let [newInput, setNewInput] = useState("")
+let [didiruv, setQidiruv] = useState("")
+
+function qoshish() {
+  if (input === "") {
+    alert("malumot krting")
+  }else{
+    setData(
+     [...data, {done: false, id: Date.now(), name: input}] 
+    )
+  }
+  setInput("")
+}
+function delet(id) {
+  setData(
+    data.filter((item) => item.id !== id )
+  )
+}
+function bajarildi(id) {
+  setData(
+    data.map((item) => (item.id === id ? {...item , done: !item.done} : item ))
+  )
+}
+function edit(item) {
+  setModal(true)
+  setOzgarteish(item.id)
+setNewInput(item.name)
+}
+function saqlsh() {
+  setData(
+    data.map((item) => {
+      if (item.id === ozgartrish) {
+        return {...item, name: newInput}
+      }else{
+        return item
+      }
+    })
+  )
+  setModal(false)
+}
+function qaytish() {
+setModal(false)
+}
+const bajarilganlarSoni = data.filter((item) => item.done).length
+const barchasi = data.filter((item) => item.name).length
+const faolar = barchasi - bajarilganlarSoni
+
 
   return (
     <div>
-      <h2>Vazifalar</h2>
-      <p>natija</p>
-      <div className="">
-        <input type="text" />
-        <button>Qoshish</button>
+      <div className="container">
+
+      
+      <h2 className='text-5xl'>Vazifalar</h2>
+      <p className='text-2xl mt-[20px]'>{barchasi} tagar {bajarilganlarSoni} tasi bajarildi </p>
+      <div className="flex justify-between mt-[20px]">
+        <input value={input} onChange={(e) => setInput(e.target.value)} className='w-[670px] px-[10px] py-[10px] text-xl rounded-xl' type="text" />
+        <button onClick={() => qoshish()} className='py-[10px] px-[15px] border-2 rounded-xl bg-blue-600 text-white'>Qoshish</button>
       </div>
-      <div className="">
-        <input type="text" />
-        <button>barchasi:</button>
-        <button>faol:</button>
-        <button>bajarilganlar:</button>
+      <div className="mt-[20px]">
+        <input className='w-[450px] px-[10px] py-[10px] text-xl rounded-xl' type="text" />
+        <button className='py-[10px] px-[15px] border-2 rounded-xl bg-blue-600 text-white'>barchasi:{barchasi}</button>
+        <button className='py-[10px] px-[15px] border-2 rounded-xl bg-blue-600 text-white'>faol: {faolar}</button>
+        <button className='py-[10px] px-[15px] border-2 rounded-xl bg-blue-600 text-white'>bajarilganlar:{bajarilganlarSoni}</button>
       </div>
       {
-        date.map((item) => (
-          <div key={item.id}>
-            <h2>{item.name}</h2>
-            <button>✏️</button>
-            <button>🗑️</button>
-          </div>
+        data.map((item) => (
+          
+          <div className="flex gap-[10px] ">
+          { modal ? 
+            <div>
+              <div className="flex justify-between w-[750px] border-[1px] p-[5px] rounded-xl mt-[15px]">
+            <input value={newInput} onChange={(e) => setNewInput(e.target.value)} className='w-[300px] rounded-xl p-[5px]' type="text" />
+            <div className="flex items-center gap-[10px]">
+            <button onClick={() => saqlsh()} className='py-[10px] px-[15px] border-2 rounded-xl bg-green-500 text-white'>saqlash</button>
+            <button onClick={() => qaytish()} className='py-[10px] px-[15px] border-2 rounded-xl bg-gray-700 text-white'>back</button>
+            </div>
+              </div>
+            </div> 
+            :
+            <div>
+            <div className='flex justify-between w-[750px] border-[1px] p-[15px] rounded-xl mt-[15px]' key={item.id}>
+            <div className="flex items-center gap-[10px]">
+            <input  checked={item.done} onChange={() => bajarildi(item.id)} type="checkbox" />
+            <h2 className={item.done ? "line-through text-gray-500" : ""}>{item.name }</h2>
+            </div>
+            <div className="">
+             <button onClick={() => edit(item)}>✏️</button>
+             <button onClick={() => delet(item.id)}>🗑️</button>
+            </div>
+            </div>
+            </div>
+           }
+           </div>
         ))
       }
+      </div>
     </div>
   )
 }
 
 export default App
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import { useState } from "react";
-
-// export default function App() {
-//   const [vazifalar, setVazifalar] = useState([
-//   ]);
-
-//   const [input, setInput] = useState("");
-//   const [qidiruv, setQidiruv] = useState("");
-//   const [filter, setFilter] = useState("");
-//   const [editId, setEditId] = useState(null);
-//   const [editText, setEditText] = useState("");
-//   const [xato, setXato] = useState(false);
-
-//   function qoshish() {
-//     if (input === "") return setXato(true);
-//     setVazifalar([...vazifalar, { id: Date.now(), name: input, done: false }]);
-//     setInput("");
-//     setXato(false);
-//   }
-
-//   function ochrish(id) {
-//     setVazifalar(vazifalar.filter((item) => item.id !== id));
-//   }
-
-//   function bajarildi(id) {
-//     setVazifalar(
-//       vazifalar.map((item) => (item.id === id ? { ...item, done: !item.done } : item))
-//     );
-//   }
-
-//   function saqlash(id) {
-//     if (editText === "") return;
-//     setVazifalar(
-//       vazifalar.map((item) => (item.id === id ? { ...item, name: editText } : item))
-//     );
-//     setEditId(null);
-//   }
-
-//   const natija = vazifalar.filter((item) => {
-//     const mos = item.name.toLowerCase().includes(qidiruv.toLowerCase());
-//     return filter === "faol" ? !item.done && mos : filter === "bajarilgan" ? item.done && mos : mos;
-//   });
-
-//   const bajarilganSoni = vazifalar.filter((item) => item.done).length;
-
-//   return (
-//     <div className="max-w-3xl mx-auto p-6">
-//       <h2 className="text-3xl font-bold">Vazifalarim</h2>
-//       <p className="text-sm text-gray-500">
-//         {vazifalar.length} tadan {bajarilganSoni} tasi bajarildi
-//       </p>
-
-//       <div className="flex gap-2 mt-4">
-//         <input
-//           value={input}
-//           onChange={(e) => {
-//             setInput(e.target.value);
-//             setXato(false);
-//           }}
-//           placeholder="Yangi vazifa yozing..."
-//           className={`flex-1 border rounded-md px-3 py-2 ${xato ? "border-red-500" : ""}`}
-//         />
-//         <button onClick={qoshish} className="bg-teal-700 text-white px-4 rounded-md">
-//           Qo'shish
-//         </button>
-//       </div>
-//       {xato && <p className="text-xs text-red-500 mt-1">Vazifa nomini kiriting</p>}
-
-//       <div className="flex flex-wrap gap-2 mt-4">
-//         <input
-//           value={qidiruv}
-//           onChange={(e) => setQidiruv(e.target.value)}
-//           placeholder="Vazifani qidirish"
-//           className="flex-1 border rounded-md px-3 py-1.5"
-//         />
-//         <button
-//           onClick={() => setFilter("all")}
-//           className={`px-3 py-1.5 rounded-md ${filter === "all" ? "bg-black text-white" : "bg-gray-100"}`}
-//         >
-//           Hammasi {vazifalar.length}
-//         </button>
-//         <button
-//           onClick={() => setFilter("faol")}
-//           className={`px-3 py-1.5 rounded-md ${filter === "faol" ? "bg-black text-white" : "bg-gray-100"}`}
-//         >
-//           Faol {vazifalar.length - bajarilganSoni}
-//         </button>
-//         <button
-//           onClick={() => setFilter("bajarilgan")}
-//           className={`px-3 py-1.5 rounded-md ${filter === "bajarilgan" ? "bg-black text-white" : "bg-gray-100"}`}
-//         >
-//           Bajarilgan {bajarilganSoni}
-//         </button>
-//       </div>
-
-//       {natija.map((item) => (
-//         <div
-//           key={item.id}
-//           className="flex justify-between items-center mt-3 border p-2.5 rounded-xl"
-//         >
-//           <div className="flex items-center gap-2 flex-1">
-//             <input
-//               type="checkbox"
-//               checked={item.done}
-//               onChange={() => bajarildi(item.id)}
-//             />
-//             {editId === item.id ? (
-//               <input
-//                 value={editText}
-//                 onChange={(e) => setEditText(e.target.value)}
-//                 className="border rounded px-2 py-1 flex-1"
-//               />
-//             ) : (
-//               <h2 className={item.done ? "line-through text-gray-400" : ""}>{item.name}</h2>
-//             )}
-//           </div>
-
-//           <div className="flex gap-2">
-//             {editId === item.id ? (
-//               <>
-//                 <button
-//                   onClick={() => saqlash(item.id)}
-//                   className="bg-teal-700 text-white px-3 py-1 rounded-lg text-sm"
-//                 >
-//                   Saqlash
-//                 </button>
-//                 <button
-//                   onClick={() => setEditId(null)}
-//                   className="border px-3 py-1 rounded-lg text-sm"
-//                 >
-//                   Bekor
-//                 </button>
-//               </>
-//             ) : (
-//               <>
-//                 <button
-//                   onClick={() => {
-//                     setEditId(item.id);
-//                     setEditText(item.name);
-//                   }}
-//                   className="bg-green-600 text-white rounded-xl p-2"
-//                 >
-//                   ✏️
-//                 </button>
-//                 <button
-//                   onClick={() => ochrish(item.id)}
-//                   className="bg-red-500 text-white rounded-xl p-2"
-//                 >
-//                   🗑️
-//                 </button>
-//               </>
-//             )}
-//           </div>
-//         </div>
-//       ))}
-//     </div>
-//   );
-// }
